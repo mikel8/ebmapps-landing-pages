@@ -27,7 +27,8 @@
     .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-size: 18px; font-weight: 750; letter-spacing: -.02em; }
     .brand img { width: 38px; height: 38px; border-radius: 10px; }
     .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: #a855f7; color: #fff; text-decoration: none; font-weight: 750; transition: background .18s, transform .18s; }
-    .nav-cta { padding: 10px 18px; font-size: 14px; }
+    .nav-stores { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-cta { padding: 9px 13px; font-size: 12px; }
     .button { min-height: 54px; padding: 13px 22px; font-size: 16px; gap: 9px; }
     .nav-cta:hover, .button:hover { background: #9333ea; transform: translateY(-1px); }
     .button.secondary { background: transparent; border: 1px solid #5a527e; color: #f5f2ff; }
@@ -38,6 +39,10 @@
     h1 { max-width: 12ch; margin: 0; color: #fff; font-size: clamp(42px, 6vw, 68px); line-height: 1.04; letter-spacing: -.052em; }
     .hero-copy { max-width: 560px; margin: 20px 0 24px; color: #b9bbcf; font-size: clamp(17px, 2vw, 20px); }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .store-buttons { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .store-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 210px; height: 62px; padding: 8px 14px; border: 1px solid #393355; border-radius: 12px; background: #050509; box-shadow: 0 8px 22px rgba(0,0,0,.2); transition: border-color .18s, transform .18s; }
+    .store-badge:hover { border-color: #a855f7; transform: translateY(-1px); }
+    .store-badge img { display: block; width: auto; height: 46px; max-width: 100%; }
     .hero-note { margin: 14px 0 0; color: #888aa3; font-size: 13px; }
     .screen-card { width: min(100%, 350px); justify-self: center; overflow: hidden; border: 1px solid #393355; border-radius: 26px; background: #11101d; box-shadow: 0 30px 90px rgba(0,0,0,.45), 0 0 50px rgba(168,85,247,.12); }
     .screen-card img { display: block; width: 100%; height: auto; }
@@ -75,12 +80,15 @@
       .wrap { width: min(100% - 32px, 560px); }
       .nav { min-height: 64px; }
       .brand { font-size: 16px; }
-      .nav-cta { padding: 9px 12px; font-size: 12px; }
+      .nav-stores { gap: 6px; }
+      .nav-cta { padding: 8px 9px; font-size: 11px; }
       .hero { padding: 42px 0 50px; }
       .hero-grid { grid-template-columns: 1fr; gap: 30px; }
       h1 { max-width: 11ch; font-size: clamp(42px, 12vw, 58px); }
       .hero-copy { margin: 16px 0 21px; }
       .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .store-buttons { display: grid; grid-template-columns: 1fr; }
+      .store-badge { width: 100%; min-width: 0; }
       .screen-card { width: min(100%, 320px); }
       .demo-section { padding: 48px 0 54px; }
       .demo-layout { grid-template-columns: minmax(0, 280px); gap: 24px; }
@@ -116,7 +124,10 @@
 <header class="site-header">
   <nav class="nav wrap" aria-label="Main navigation">
     <a class="brand" href="#top"><img src="../icons/lyricshub.png" width="38" height="38" alt=""><span>LyricsHub</span></a>
-    <a class="nav-cta" href="https://apps.apple.com/us/app/lyrics-finder-song-search/id6748971390" target="_blank" rel="noopener">Get LyricsHub</a>
+    <div class="nav-stores" aria-label="Download LyricsHub">
+      <a class="nav-cta" href="https://apps.apple.com/us/app/lyrics-finder-lyricshub/id6748971390" target="_blank" rel="noopener">App Store</a>
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.michaellu8.lyricshub" target="_blank" rel="noopener">Google Play</a>
+    </div>
   </nav>
 </header>
 <main id="main">
@@ -127,7 +138,10 @@
         <h1>Love a song? Learn to sing it.</h1>
         <p class="hero-copy">Search by song or artist, or identify music playing around you. Open available lyrics, follow along in Practice Mode, and save songs for later.</p>
         <div class="hero-actions">
-          <a class="button" href="https://apps.apple.com/us/app/lyrics-finder-song-search/id6748971390" target="_blank" rel="noopener" aria-label="Download LyricsHub on the App Store">Download on the App Store <span aria-hidden="true">↗</span></a>
+          <div class="store-buttons" aria-label="Download LyricsHub">
+            <a class="store-badge" href="https://apps.apple.com/us/app/lyrics-finder-lyricshub/id6748971390" target="_blank" rel="noopener" aria-label="Download LyricsHub on the App Store"><img src="assets/download-on-the-app-store.svg" alt="Download on the App Store"></a>
+            <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.michaellu8.lyricshub" target="_blank" rel="noopener" aria-label="Get LyricsHub on Google Play"><img src="assets/google-play-badge.png" alt="Get it on Google Play"></a>
+          </div>
           <a class="button secondary" href="#watch-demo">See LyricsHub in action</a>
         </div>
         <p class="hero-note">Made for iPhone · App Store ID 6748971390</p>
@@ -202,8 +216,11 @@
 
   <section class="final-cta" id="download">
     <h2>Love a song? Take it to Practice.</h2>
-    <p>Find LyricsHub on the App Store and start with a song you love.</p>
-    <a class="button" href="https://apps.apple.com/us/app/lyrics-finder-song-search/id6748971390" target="_blank" rel="noopener">Download LyricsHub on the App Store <span aria-hidden="true">↗</span></a>
+    <p>Find LyricsHub on your platform and start with a song you love.</p>
+    <div class="store-buttons" aria-label="Download LyricsHub">
+      <a class="store-badge" href="https://apps.apple.com/us/app/lyrics-finder-lyricshub/id6748971390" target="_blank" rel="noopener" aria-label="Download LyricsHub on the App Store"><img src="assets/download-on-the-app-store.svg" alt="Download on the App Store"></a>
+      <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.michaellu8.lyricshub" target="_blank" rel="noopener" aria-label="Get LyricsHub on Google Play"><img src="assets/google-play-badge.png" alt="Get it on Google Play"></a>
+    </div>
   </section>
 </main>
 <footer class="wrap">
