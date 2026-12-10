@@ -27,6 +27,9 @@
     nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; border-bottom: 1px solid #1e293b; }
     .nav-logo { font-weight: 700; font-size: 18px; color: #fff; text-decoration: none; }
     .nav-cta { background: #2563eb; color: #fff; font-weight: 600; font-size: 14px; padding: 8px 20px; border-radius: 8px; text-decoration: none; transition: background .2s; }
+    .back-link { display: inline-flex; align-items: center; gap: 7px; margin-right: 10px; border: 1px solid #334155; background: rgba(30,41,59,.75); color: #e2e8f0 !important; font-weight: 700; }
+    .back-link:hover { background: #26364d; color: #fff !important; }
+    .back-link svg { width: 15px; height: 15px; }
     .nav-cta:hover { background: #1d4ed8; }
 
     /* HERO */
@@ -88,7 +91,7 @@
 
 <nav>
   <a class="nav-logo" href="#">Image Resizer</a>
-  <a class="nav-cta" href="https://chromewebstore.google.com/detail/image-resizer-extension/pjfbjgmjonkfdjkgplflnaeojcjeoimn" target="_blank" rel="noopener">Add to Chrome — Free</a>
+  <div><a class="back-link" href="https://apps.ebmapps.cc/#apps" aria-label="Return to all EBM Apps Chrome extensions"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.8 4.2 6 10l5.8 5.8M6.4 10H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All Apps</a><a class="nav-cta" href="https://chromewebstore.google.com/detail/image-resizer-extension/pjfbjgmjonkfdjkgplflnaeojcjeoimn" target="_blank" rel="noopener">Add to Chrome — Free</a></div>
 </nav>
 
 <section class="hero">
