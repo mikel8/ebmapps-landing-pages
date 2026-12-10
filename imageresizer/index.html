@@ -25,10 +25,11 @@
 
     /* NAV */
     nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; border-bottom: 1px solid #1e293b; }
-    .nav-logo { font-weight: 700; font-size: 18px; color: #fff; text-decoration: none; }
+    .nav-logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: #fff; text-decoration: none; }
+    .nav-icon { width: 31px; height: 31px; border-radius: 9px; object-fit: cover; }
     .nav-cta { background: #2563eb; color: #fff; font-weight: 600; font-size: 14px; padding: 8px 20px; border-radius: 8px; text-decoration: none; transition: background .2s; }
-    .back-link { display: inline-flex; align-items: center; gap: 7px; margin-right: 10px; border: 1px solid #334155; background: rgba(30,41,59,.75); color: #e2e8f0 !important; font-weight: 700; }
-    .back-link:hover { background: #26364d; color: #fff !important; }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; margin-right: 10px; border: 1px solid #29415f; background: rgba(17,34,56,.72); color: #dbe6f2 !important; font-weight: 800; font-size: 13.76px; padding: 12px 17px; border-radius: 11px; }
+    .back-link:hover { background: #1a3553; border-color: #42617e; color: #fff !important; }
     .back-link svg { width: 15px; height: 15px; }
     .nav-cta:hover { background: #1d4ed8; }
 
@@ -68,6 +69,7 @@
     .plans-sub { color: #94a3b8; margin-bottom: 40px; }
     .plans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     @media (max-width: 540px) { .plans-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .back-link { margin-right: 6px; padding: 10px; font-size: 0; } .back-link svg { width: 17px; height: 17px; } }
     .plan-card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 28px 24px; text-align: left; }
     .plan-card.featured { border-color: #2563eb; }
     .plan-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #38bdf8; margin-bottom: 8px; }
@@ -90,7 +92,7 @@
 <body>
 
 <nav>
-  <a class="nav-logo" href="#">Image Resizer</a>
+  <a class="nav-logo" href="#"><img class="nav-icon" src="../icons/imageresizer.png" alt="">Image Resizer</a>
   <div><a class="back-link" href="https://apps.ebmapps.cc/#apps" aria-label="Return to all EBM Apps Chrome extensions"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.8 4.2 6 10l5.8 5.8M6.4 10H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All Apps</a><a class="nav-cta" href="https://chromewebstore.google.com/detail/image-resizer-extension/pjfbjgmjonkfdjkgplflnaeojcjeoimn" target="_blank" rel="noopener">Add to Chrome — Free</a></div>
 </nav>
 
