@@ -1,0 +1,1 @@
+{"name":"IndieSignal","short_name":"IndieSignal","start_url":"/indiesignal/","scope":"/indiesignal/","display":"standalone","background_color":"#f6f1e8","theme_color":"#18332f","description":"Less noise. More insight for independent builders.","icons":[{"src":"../assets/indiesignal/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}

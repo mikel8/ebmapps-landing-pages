@@ -8,11 +8,20 @@
   <meta name="description" content="Find a song by searching or identifying music. Open available lyrics, practice with scrolling lyrics, and save songs for later with LyricsHub for iPhone.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://apps.ebmapps.cc/lyricshub/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="LyricsHub — Love a song? Learn to sing it.">
-  <meta property="og:description" content="Search or identify a song, open its available lyrics, practice, and save it for later.">
+  <meta property="og:title" content="LyricsHub — Find the song. Learn to sing it.">
+  <meta property="og:description" content="Search or identify a song, open available lyrics, practice, and save it for later on iPhone.">
+  <meta property="og:image" content="https://apps.ebmapps.cc/assets/og/lyricshub.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LyricsHub — Find the song. Learn to sing it. — EBM Apps social sharing image">
   <meta property="og:url" content="https://apps.ebmapps.cc/lyricshub/">
-  <meta property="og:image" content="https://apps.ebmapps.cc/lyricshub/assets/song-search-results.jpg">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="EBM Apps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LyricsHub — Find the song. Learn to sing it.">
+  <meta name="twitter:description" content="Search or identify a song, open available lyrics, practice, and save it for later on iPhone.">
+  <meta name="twitter:image" content="https://apps.ebmapps.cc/assets/og/lyricshub.png">
+  <meta name="twitter:image:alt" content="LyricsHub — Find the song. Learn to sing it. — EBM Apps social sharing image">
   <link rel="icon" href="../icons/lyricshub.png" type="image/png">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -23,6 +32,9 @@
     .skip-link:focus { top: 12px; }
     .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
     .site-header { border-bottom: 1px solid #24213e; }
+    .nav-back { display:inline-flex; align-items:center; gap:7px; padding:9px 12px; border:1px solid #3b385b; border-radius:10px; background:#111024; color:#d9d6ec; text-decoration:none; font-size:12px; font-weight:750; }
+    .nav-back:hover,.nav-back:focus-visible { background:#201b3b; color:#fff; }
+    .nav-back svg { width:15px; height:15px; }
     .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-size: 18px; font-weight: 750; letter-spacing: -.02em; }
     .brand img { width: 38px; height: 38px; border-radius: 10px; }
@@ -118,16 +130,18 @@
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DGVL18L1LF"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DGVL18L1LF");</script>
+  <link rel="stylesheet" href="/assets/site-footer.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="nav wrap" aria-label="Main navigation">
     <a class="brand" href="#top"><img src="../icons/lyricshub.png" width="38" height="38" alt=""><span>LyricsHub</span></a>
+    <div class="nav-actions"><a class="nav-back" href="https://apps.ebmapps.cc/#apps" aria-label="Return to all EBM Apps apps"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.8 4.2 6 10l5.8 5.8M6.4 10H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>All Apps</span></a>
     <div class="nav-stores" aria-label="Download LyricsHub">
       <a class="nav-cta" href="https://apps.apple.com/us/app/lyrics-finder-lyricshub/id6748971390" target="_blank" rel="noopener">App Store</a>
       <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.michaellu8.lyricshub" target="_blank" rel="noopener">Google Play</a>
-    </div>
+    </div></div>
   </nav>
 </header>
 <main id="main">
@@ -227,10 +241,11 @@
   <span>© 2026 EBM Apps</span>
   <nav class="footer-links" aria-label="Footer navigation">
     <a href="https://apps.ebmapps.cc/">EBM Apps</a>
+    <a href="https://apps.ebmapps.cc/feedback/?product=lyricshub">Give feedback</a>
     <a href="https://apps.ebmapps.cc/privacy/">Privacy Policy</a>
     <a href="mailto:support@ebmapps.cc">Support</a>
   </nav>
 </footer>
-<script src="/audience/signup.js" data-product="lyricshub" defer></script>
+<script src="/assets/site-footer.js"></script>
 </body>
 </html>

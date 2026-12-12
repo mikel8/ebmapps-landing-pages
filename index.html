@@ -4,9 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EBM Apps – Focused tools for reading, browsing, and creating</title>
-  <meta name="description" content="Focused Chrome extensions and apps for reading, browsing, image workflows, and lyrics. Explore AutoScroll, Image Resizer, Page Auto-Refresher, LyricsHub, and BlogToBook.">
+  <meta name="description" content="Focused Chrome extensions and apps for reading, browsing, image workflows, lyrics, text snippets, video transcripts, video overlays, and app review insights.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://apps.ebmapps.cc/">
+  <meta property="og:title" content="EBM Apps — Less friction. More productivity.">
+  <meta property="og:description" content="Focused tools for working, learning and creating.">
+  <meta property="og:image" content="https://apps.ebmapps.cc/assets/og/homepage.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EBM Apps — Less friction. More productivity. — EBM Apps social sharing image">
+  <meta property="og:url" content="https://apps.ebmapps.cc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EBM Apps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EBM Apps — Less friction. More productivity.">
+  <meta name="twitter:description" content="Focused tools for working, learning and creating.">
+  <meta name="twitter:image" content="https://apps.ebmapps.cc/assets/og/homepage.png">
+  <meta name="twitter:image:alt" content="EBM Apps — Less friction. More productivity. — EBM Apps social sharing image">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="shortcut icon" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
@@ -87,6 +101,7 @@
     .app-card[data-cat="ios"]:hover { border-color: #a855f7; }
     .app-icon { font-size: 40px; margin-bottom: 16px; }
     .app-icon img { width: 64px; height: 64px; border-radius: 14px; display: block; }
+    .app-icon img.product-preview { object-fit: cover; object-position: center; }
     .app-name { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 8px; }
     .app-tag { display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 2px 8px; border-radius: 100px; margin-bottom: 10px; }
     .app-tag.chrome { background: rgba(34,197,94,.12); color: #22c55e; border: 1px solid rgba(34,197,94,.25); }
@@ -123,6 +138,12 @@
     footer { border-top: 1px solid #1e293b; padding: 24px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13px; color: #475569; }
     footer a { color: #475569; text-decoration: none; }
     footer a:hover { color: #94a3b8; }
+    .social-row { display: flex; justify-content: center; align-items: center; gap: 18px; padding: 28px 24px 30px; background: #0f172a; }
+    .social-link { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: #64748b; border: 1px solid transparent; border-radius: 8px; text-decoration: none; transition: color .2s, background .2s, border-color .2s, transform .2s; }
+    .social-link:hover, .social-link:focus-visible { color: #e2e8f0; background: #1e293b; border-color: #334155; transform: translateY(-1px); }
+    .social-link:focus-visible { outline: 2px solid #94a3b8; outline-offset: 3px; }
+    .social-link svg { width: 17px; height: 17px; fill: currentColor; }
+    @media (max-width: 520px) { .social-row { gap: 12px; padding-inline: 18px; } .social-link { width: 30px; height: 30px; } }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DGVL18L1LF"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DGVL18L1LF");</script>
@@ -138,6 +159,7 @@
       domain: window.location.hostname
     });
   </script>
+  <link rel="stylesheet" href="/assets/site-footer.css">
 </head>
 <body>
 
@@ -212,6 +234,21 @@
 
 <section class="apps" id="apps">
 
+  <a class="app-card" data-cat="extensions" href="/indiesignal/" aria-label="Learn more about IndieSignal">
+    <div class="app-icon"><img src="/assets/indiesignal/icon.svg" alt="IndieSignal icon"></div>
+    <div class="app-tag chrome">Chrome · Web app</div>
+    <div class="app-name">IndieSignal</div>
+    <div class="app-desc">A calmer Hacker News reading desk for indie developers, solo founders, and bootstrapped builders.</div>
+    <ul class="app-features">
+      <li>Daily and weekly signal</li>
+      <li>Historical discovery and search</li>
+      <li>Local bookmarks and reading history</li>
+      <li>Light and dark themes</li>
+    </ul>
+    <span class="app-cta">Open IndieSignal</span>
+    <div class="app-plans">No account · No backend · Free</div>
+  </a>
+
   <a class="app-card" data-cat="extensions" href="/autoscroll/" aria-label="Learn more about AutoScroll">
     <div class="app-icon"><img src="/icons/autoscroll.png" alt="AutoScroll icon"></div>
     <div class="app-tag chrome">Chrome</div>
@@ -242,19 +279,64 @@
     <div class="app-plans">Free up to 3 images · Pro $1.99/month</div>
   </a>
 
-  <a class="app-card" data-cat="extensions" href="/autorefresher/" aria-label="Learn more about Page Auto-Refresher">
-    <div class="app-icon"><img src="/icons/autorefresher.png" alt="Page Auto-Refresher icon"></div>
+  <a class="app-card" data-cat="extensions" href="/autofill-snippets/" aria-label="Learn more about AutoFill Snippets">
+    <div class="app-icon"><img src="/icons/autofill-snippets.png" alt="AutoFill Snippets icon"></div>
     <div class="app-tag chrome">Chrome</div>
-    <div class="app-name">Page Auto-Refresher</div>
-    <div class="app-desc">Automatically refresh any tab on a schedule. Monitor stock pages, live dashboards, and time-sensitive content effortlessly.</div>
+    <div class="app-name">AutoFill Snippets</div>
+    <div class="app-desc">Stop typing the same things over and over. Save reusable text once, then expand it wherever you work.</div>
     <ul class="app-features">
-      <li>Custom refresh intervals</li>
-      <li>Stop after N refreshes</li>
-      <li>Multi-tab monitoring (Pro)</li>
-      <li>Detached floating controls (Pro)</li>
+      <li>Shortcut-based text expansion</li>
+      <li>Popup and context-menu insertion</li>
+      <li>Search saved snippets</li>
+      <li>Local-first storage</li>
     </ul>
-    <span class="app-cta">Learn More</span>
-    <div class="app-plans">Free · Pro from $1.99/mo</div>
+    <span class="app-cta">Install Free</span>
+    <div class="app-plans">Chrome Web Store · No account required</div>
+  </a>
+
+  <a class="app-card" data-cat="extensions" href="/quiettube/" aria-label="Learn more about QuietTube">
+    <div class="app-icon"><img src="/icons/quiettube.png" alt="QuietTube icon"></div>
+    <div class="app-tag chrome">Chrome · Available now</div>
+    <div class="app-name">QuietTube</div>
+    <div class="app-desc">Get the knowledge without watching the entire video. Read a cleaner transcript experience with less noise.</div>
+    <ul class="app-features">
+      <li>Readable transcript view</li>
+      <li>Search within the transcript</li>
+      <li>Copy and export to PDF</li>
+      <li>Local browser processing</li>
+    </ul>
+    <span class="app-cta">Add to Chrome</span>
+    <div class="app-plans">Chrome Web Store · No account required</div>
+  </a>
+
+  <a class="app-card" data-cat="extensions" href="/video-hook/" aria-label="Learn more about Video Hook">
+    <div class="app-icon"><img src="/icons/video-hook.png" alt="Video Hook icon"></div>
+    <div class="app-tag chrome">Chrome</div>
+    <div class="app-name">Video Hook</div>
+    <div class="app-desc">Turn your footage into promotional videos faster with timed text overlays and opening hooks.</div>
+    <ul class="app-features">
+      <li>Multiple timed text layers</li>
+      <li>Drag text into place</li>
+      <li>Reusable styles and safe zones</li>
+      <li>Export MP4 variations</li>
+    </ul>
+    <span class="app-cta">Install Free</span>
+    <div class="app-plans">Chrome Web Store · Local video processing</div>
+  </a>
+
+  <a class="app-card" data-cat="extensions" href="/app-store-review-analyzer/" aria-label="Learn more about App Store Review Analyzer">
+    <div class="app-icon"><img src="/icons/app-store-review-analyzer.png" alt="App Store Review Analyzer icon"></div>
+    <div class="app-tag chrome">Chrome</div>
+    <div class="app-name">App Store Review Analyzer</div>
+    <div class="app-desc">Discover what customers really want by bringing public iOS reviews, ratings, and themes into one place.</div>
+    <ul class="app-features">
+      <li>Filter by rating, country, and date</li>
+      <li>Spot complaints and feature requests</li>
+      <li>Inspect original review evidence</li>
+      <li>Export normalized CSV and JSON</li>
+    </ul>
+    <span class="app-cta">Install Free</span>
+    <div class="app-plans">Chrome Web Store · Results stay local</div>
   </a>
 
 </section>
@@ -292,6 +374,14 @@
     <p>EBM Apps is an independent developer studio building focused, high-quality utilities for the everyday web. Each tool solves one problem well — clear interfaces, local-first processing where possible, and thoughtful defaults that help people stay focused.</p>
   </div>
 </div>
+
+<nav class="social-row" aria-label="EBM Apps social profiles">
+  <a class="social-link" href="https://x.com/MichaelLu8" target="_blank" rel="noopener noreferrer" aria-label="EBM Apps on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.89-6.39L6.48 22H3.36l7.24-8.28L2.8 2h6.4l4.42 5.84L18.9 2Zm-1.1 17.4h1.73L8.28 4.47H6.42L17.8 19.4Z"/></svg></a>
+  <a class="social-link" href="https://www.facebook.com/ebmapps.cc/" target="_blank" rel="noopener noreferrer" aria-label="EBM Apps on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V4a22 22 0 0 0-2.4-.1c-2.4 0-4 1.5-4 4.1V10H8v3h2.4v8h3.1Z"/></svg></a>
+  <a class="social-link" href="https://www.instagram.com/ai.productivitytools/" target="_blank" rel="noopener noreferrer" aria-label="EBM Apps on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 2h9.6A5.2 5.2 0 0 1 22 7.2v9.6a5.2 5.2 0 0 1-5.2 5.2H7.2A5.2 5.2 0 0 1 2 16.8V7.2A5.2 5.2 0 0 1 7.2 2Zm-.1 1.9a3.2 3.2 0 0 0-3.2 3.2v9.8a3.2 3.2 0 0 0 3.2 3.2h9.8a3.2 3.2 0 0 0 3.2-3.2V7.1a3.2 3.2 0 0 0-3.2-3.2H7.1Zm10.2 1.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.9a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Z"/></svg></a>
+  <a class="social-link" href="https://www.youtube.com/@EBMApps" target="_blank" rel="noopener noreferrer" aria-label="EBM Apps on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></a>
+  <a class="social-link" href="https://www.tiktok.com/@ebmapps" target="_blank" rel="noopener noreferrer" aria-label="EBM Apps on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 2h3.1c.2 1.8 1.2 3.4 2.8 4.3v3.2a8.2 8.2 0 0 1-2.8-1V15a6.8 6.8 0 1 1-6.8-6.8c.4 0 .8 0 1.2.1v3.3a3.5 3.5 0 1 0 2.5 3.4V2Z"/></svg></a>
+</nav>
 
 <footer>
   <span>© 2026 EBM Apps</span>
@@ -345,7 +435,7 @@
   });
 </script>
 
-<script src="/audience/signup.js" data-product="ebm_apps" defer></script>
+<script src="/assets/site-footer.js"></script>
 </body>
 </html>
 

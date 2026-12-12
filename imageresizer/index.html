@@ -19,14 +19,32 @@
   <meta name="description" content="Image Resizer compresses and resizes batches of images locally in Chrome. Process 3 images free, then unlock batches of up to 100 for $1.99/month.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://apps.ebmapps.cc/imageresizer/">
+  <meta property="og:title" content="Image Resizer — Resize a whole batch in one pass.">
+  <meta property="og:description" content="Compress and resize batches of images locally in Chrome with less repetitive work.">
+  <meta property="og:image" content="https://apps.ebmapps.cc/assets/og/imageresizer.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Image Resizer — Resize a whole batch in one pass. — EBM Apps social sharing image">
+  <meta property="og:url" content="https://apps.ebmapps.cc/imageresizer/">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="EBM Apps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Image Resizer — Resize a whole batch in one pass.">
+  <meta name="twitter:description" content="Compress and resize batches of images locally in Chrome with less repetitive work.">
+  <meta name="twitter:image" content="https://apps.ebmapps.cc/assets/og/imageresizer.png">
+  <meta name="twitter:image:alt" content="Image Resizer — Resize a whole batch in one pass. — EBM Apps social sharing image">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
 
     /* NAV */
     nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; border-bottom: 1px solid #1e293b; }
-    .nav-logo { font-weight: 700; font-size: 18px; color: #fff; text-decoration: none; }
+    .nav-logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: #fff; text-decoration: none; }
+    .nav-icon { width: 31px; height: 31px; border-radius: 9px; object-fit: cover; }
     .nav-cta { background: #2563eb; color: #fff; font-weight: 600; font-size: 14px; padding: 8px 20px; border-radius: 8px; text-decoration: none; transition: background .2s; }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; margin-right: 10px; border: 1px solid #29415f; background: rgba(17,34,56,.72); color: #dbe6f2 !important; font-weight: 800; font-size: 13.76px; padding: 12px 17px; border-radius: 11px; }
+    .back-link:hover { background: #1a3553; border-color: #42617e; color: #fff !important; }
+    .back-link svg { width: 15px; height: 15px; }
     .nav-cta:hover { background: #1d4ed8; }
 
     /* HERO */
@@ -65,6 +83,7 @@
     .plans-sub { color: #94a3b8; margin-bottom: 40px; }
     .plans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     @media (max-width: 540px) { .plans-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .back-link { margin-right: 6px; padding: 10px; font-size: 0; } .back-link svg { width: 17px; height: 17px; } }
     .plan-card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 28px 24px; text-align: left; }
     .plan-card.featured { border-color: #2563eb; }
     .plan-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #38bdf8; margin-bottom: 8px; }
@@ -83,12 +102,13 @@
     footer a { color: #475569; text-decoration: none; }
     footer a:hover { color: #94a3b8; }
   </style>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DGVL18L1LF"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DGVL18L1LF");</script></head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DGVL18L1LF"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DGVL18L1LF");</script>  <link rel="stylesheet" href="/assets/site-footer.css">
+</head>
 <body>
 
 <nav>
-  <a class="nav-logo" href="#">Image Resizer</a>
-  <a class="nav-cta" href="https://chromewebstore.google.com/detail/image-resizer-extension/pjfbjgmjonkfdjkgplflnaeojcjeoimn" target="_blank" rel="noopener">Add to Chrome — Free</a>
+  <a class="nav-logo" href="#"><img class="nav-icon" src="../icons/imageresizer.png" alt="">Image Resizer</a>
+  <div><a class="back-link" href="https://apps.ebmapps.cc/#apps" aria-label="Return to all EBM Apps Chrome extensions"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.8 4.2 6 10l5.8 5.8M6.4 10H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All Apps</a><a class="nav-cta" href="https://chromewebstore.google.com/detail/image-resizer-extension/pjfbjgmjonkfdjkgplflnaeojcjeoimn" target="_blank" rel="noopener">Add to Chrome — Free</a></div>
 </nav>
 
 <section class="hero">
@@ -222,6 +242,6 @@
   </div>
 </footer>
 
-<script src="/audience/signup.js" data-product="imageresizer" defer></script>
+<script src="/assets/site-footer.js"></script>
 </body>
 </html>
