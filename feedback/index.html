@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EBM Apps Feedback</title>
+  <meta name="description" content="Share a problem, suggestion, or general comment about an EBM Apps product.">
+  <style>body{margin:0;background:#f6f1e8;color:#18332f;font:16px/1.6 system-ui,-apple-system,sans-serif}main{max-width:820px;margin:auto;padding:48px 24px 80px}h1{font:700 clamp(38px,7vw,64px)/1.05 Georgia,serif;margin:12px 0}h2{font:700 25px Georgia,serif;margin:42px 0 10px}.kicker{color:#e98b55;font:12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}.lede{max-width:620px;color:#75817b;font-size:18px}.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}.product{display:block;padding:22px;border:1px solid #d9d3c8;border-radius:14px;background:#fbf8f2;color:#18332f;text-decoration:none}.product:hover{border-color:#18332f}.product strong{display:block;font:700 22px Georgia,serif;margin-bottom:6px}.product span{color:#75817b;font-size:14px}.note{padding:16px 18px;border-left:3px solid #e98b55;background:#fbf8f2;color:#56655f}footer{margin-top:52px;padding-top:20px;border-top:1px solid #d9d3c8;color:#75817b;font-size:13px}a{color:#18332f}@media(max-width:640px){.products{grid-template-columns:1fr}}
+  </style>
+</head>
+<body><main>
+  <p class="kicker">EBM Apps · Customer feedback</p>
+  <h1 id="title">Help us make EBM Apps better.</h1>
+  <p class="lede">Tell us what you were trying to accomplish, what was difficult, or what would make the product more useful. No account is required. Email is optional and only used if you ask for a reply.</p>
+  <div class="note">Please choose the product you are commenting on. Your response is handled through our hosted feedback form and reviewed by EBM Apps.</div>
+  <h2>Choose a product</h2>
+  <section class="products" aria-label="Products">
+    <a class="product" data-product="lyricshub" href="https://us.posthog.com/surveys/01a26852-4b0b-0000-72b6-aae58930448f"><strong>LyricsHub</strong><span>iPhone song discovery and lyric practice</span></a>
+    <a class="product" data-product="autoscroll" href="https://us.posthog.com/surveys/01a26852-9577-0000-77c1-7cdb131e6e9d"><strong>AutoScroll</strong><span>Hands-free scrolling for Chrome</span></a>
+  </section>
+  <footer><a href="https://apps.ebmapps.cc/">EBM Apps</a> · <a href="https://apps.ebmapps.cc/privacy/">Privacy</a> · <a href="mailto:support@ebmapps.cc">Support</a></footer>
+</main><script>
+const params=new URLSearchParams(location.search), product=params.get('product');
+if(product){const match=document.querySelector(`[data-product="${CSS.escape(product.toLowerCase())}"]`);if(match){document.getElementById('title').textContent=`Feedback about ${match.querySelector('strong').textContent}`;match.setAttribute('aria-current','true');}}
+</script></body></html>

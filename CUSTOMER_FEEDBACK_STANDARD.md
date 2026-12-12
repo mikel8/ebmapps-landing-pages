@@ -1,0 +1,31 @@
+# EBM Apps customer feedback standard
+
+This is the reusable, no-account feedback pattern for EBM Apps products.
+
+## Entry point
+
+- Shared page: `https://apps.ebmapps.cc/feedback/`
+- Product links use `?product=<slug>` for context and route to that product's hosted PostHog survey.
+- Email is optional and is collected only when a respondent elects to request a reply.
+- Beta or future-conversation consent is a separate optional question.
+
+## PostHog
+
+Use a hosted `external_survey` for central feedback and a short `popover` or `widget` only when a product has a suitable PostHog SDK integration. Keep surveys to 1–3 core questions plus optional contact/consent questions. Review responses in PostHog and validate recurring needs before adding them to a product UX backlog.
+
+Pilot survey IDs:
+
+- LyricsHub: `01a26852-4b0b-0000-72b6-aae58930448f`
+- AutoScroll: `01a26852-9577-0000-77c1-7cdb131e6e9d`
+
+## Product integration
+
+Link to `/feedback/?product=<slug>` from the product's support or settings surface. For Chrome extensions, use `chrome.runtime.setUninstallURL()` with the product feedback URL only when the extension already has a valid background/service-worker entry point. Do not add permissions to support feedback.
+
+## Privacy
+
+Document PostHog-hosted feedback, optional email, and voluntary beta contact separately from anonymous product analytics. Never send user-authored content, credentials, payment data, or sensitive content to feedback or analytics systems.
+
+## Review workflow
+
+Review new responses weekly by product, category, and recurring problem. Record validated themes in the product's existing UX backlog; do not treat an individual suggestion as an approved feature.
