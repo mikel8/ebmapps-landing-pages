@@ -30,6 +30,17 @@ Document PostHog-hosted feedback, optional email, and voluntary beta contact sep
 
 Review new responses weekly by product, category, and recurring problem. Record validated themes in the product's existing UX backlog; do not treat an individual suggestion as an approved feature.
 
+## Mandatory launch checklist
+
+- [ ] Add a permanent product-specific feedback link to the support/settings surface.
+- [ ] Create and launch a product-specific hosted survey using the shared questions and optional email/beta consent fields.
+- [ ] For Chrome extensions, add an uninstall feedback URL without adding permissions.
+- [ ] Link the product to the central What's New page.
+- [ ] Update the applicable privacy disclosure and document what is, and is not, collected.
+- [ ] Add the product survey to the central PostHog dashboard.
+- [ ] Submit one clearly labeled synthetic response and exclude it from customer reporting.
+- [ ] Run source, build, and production/runtime checks before release; record source status separately from store availability.
+
 ## What's New
 
 Use `https://apps.ebmapps.cc/whats-new/` as the centrally managed announcement surface. Product pages and future releases may link to it, but products must not execute remote code or depend on announcements for core behavior.
