@@ -29,3 +29,7 @@ Document PostHog-hosted feedback, optional email, and voluntary beta contact sep
 ## Review workflow
 
 Review new responses weekly by product, category, and recurring problem. Record validated themes in the product's existing UX backlog; do not treat an individual suggestion as an approved feature.
+
+## What's New
+
+Use `https://apps.ebmapps.cc/whats-new/` as the centrally managed announcement surface. Product pages and future releases may link to it, but products must not execute remote code or depend on announcements for core behavior.
