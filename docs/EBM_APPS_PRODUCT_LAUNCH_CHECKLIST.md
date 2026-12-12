@@ -2,6 +2,8 @@
 
 Every new MVP must follow [CUSTOMER_FEEDBACK_STANDARD.md](../CUSTOMER_FEEDBACK_STANDARD.md) before production release.
 
+This checklist is also referenced by the repository-level EBM Apps Codex instructions (`AGENTS.md`); it is a release gate, not optional documentation.
+
 ## Required before launch
 
 - Product-specific permanent feedback access.

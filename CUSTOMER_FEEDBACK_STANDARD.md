@@ -2,6 +2,8 @@
 
 This is the reusable, no-account feedback pattern for EBM Apps products.
 
+The operational matrix is [PORTFOLIO_FEEDBACK_MATRIX.md](PORTFOLIO_FEEDBACK_MATRIX.md), and review/contact/announcement procedures are in [FEEDBACK_OPERATIONS.md](FEEDBACK_OPERATIONS.md). Codex sessions working on an EBM Apps product must read this standard and the mandatory checklist before implementing or releasing feedback functionality.
+
 ## Entry point
 
 - Shared page: `https://apps.ebmapps.cc/feedback/`
