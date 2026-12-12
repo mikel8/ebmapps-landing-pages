@@ -1,0 +1,37 @@
+(() => {
+  const script = document.currentScript;
+  const api = script?.dataset.api || "https://hqcklghtagnlihrccyqo.supabase.co/functions/v1/ebm-audience";
+  const product = script?.dataset.product || "ebm_apps";
+  const page = window.location.href;
+  const dismissedKey = "ebm_apps_audience_bar_dismissed";
+  if (localStorage.getItem(dismissedKey) === "1") return;
+  const footer = document.querySelector("footer");
+  const mount = footer || document.querySelector("main");
+  if (!mount) return;
+  const bar = document.createElement("aside");
+  bar.className = "ebm-audience-bar";
+  bar.setAttribute("aria-label", "EBM Apps updates signup");
+  bar.innerHTML = `<div class="ebm-audience-copy"><strong>Get updates on new apps, tools, and my indie developer journey.</strong><small>Occasional updates. Unsubscribe anytime.</small></div><form novalidate><label class="ebm-sr-only" for="ebm-audience-email">Your email</label><input id="ebm-audience-email" name="email" type="email" autocomplete="email" placeholder="Your email" required maxlength="254"><button type="submit">Subscribe</button></form><button class="ebm-audience-dismiss" type="button" aria-label="Dismiss updates signup">×</button><p class="ebm-audience-status" role="status" aria-live="polite"></p>`;
+  const style = document.createElement("style");
+  style.textContent = `.ebm-audience-bar{position:relative;display:flex;align-items:center;gap:18px;max-width:1120px;margin:22px auto 0;padding:14px 42px 14px 18px;border:1px solid rgba(134,239,172,.28);border-radius:12px;background:rgba(15,23,42,.88);color:#e2e8f0;font:14px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.ebm-audience-copy{display:flex;flex:1;flex-direction:column;gap:3px}.ebm-audience-copy small{color:#94a3b8;font-size:12px}.ebm-audience-bar form{display:flex;gap:8px}.ebm-audience-bar input{min-width:190px;border:1px solid #475569;border-radius:7px;background:#0f172a;color:#fff;padding:9px 10px}.ebm-audience-bar input:focus{outline:2px solid #86efac;outline-offset:1px}.ebm-audience-bar button{border:0;border-radius:7px;background:#86efac;color:#0f172a;cursor:pointer;font-weight:700;padding:9px 14px}.ebm-audience-bar button:disabled{cursor:wait;opacity:.65}.ebm-audience-dismiss{position:absolute!important;top:7px;right:8px;background:transparent!important;color:#94a3b8!important;padding:2px 7px!important;font-size:18px;font-weight:400!important}.ebm-audience-status{position:absolute;left:18px;bottom:-23px;margin:0;color:#86efac;font-size:12px}.ebm-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:680px){.ebm-audience-bar{align-items:stretch;flex-direction:column;gap:9px;margin-left:12px;margin-right:12px}.ebm-audience-bar form{width:100%}.ebm-audience-bar input{min-width:0;flex:1}.ebm-audience-status{position:static}.ebm-audience-bar button{white-space:nowrap}}`;
+  document.head.appendChild(style);
+  mount.parentNode.insertBefore(bar, mount === footer ? footer : mount.nextSibling);
+  const track = (event, extra = {}) => { const props = { source_product: product, source_page: location.pathname, ...extra }; if (window.posthog?.capture) window.posthog.capture(event, props); if (window.gtag) window.gtag("event", event, props); };
+  track("audience_signup_impression");
+  bar.querySelector(".ebm-audience-dismiss").addEventListener("click", () => { localStorage.setItem(dismissedKey, "1"); bar.remove(); });
+  bar.querySelector("form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const email = form.email.value.trim().toLowerCase();
+    const status = bar.querySelector(".ebm-audience-status");
+    if (!form.checkValidity()) { status.textContent = "Enter a valid email address."; form.email.focus(); return; }
+    const button = form.querySelector("button"); button.disabled = true; status.textContent = "Saving…"; track("audience_signup_attempt");
+    const params = new URLSearchParams(location.search); const utm = {}; ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach((key) => { if (params.get(key)) utm[key] = params.get(key); });
+    try {
+      const response = await fetch(api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "subscribe", email, source_product: product, source_page: page, referrer: document.referrer, utm_params: utm, consent: true, consent_version: "2026-12-12" }) });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "signup_failed");
+      status.textContent = result.duplicate ? "You’re already subscribed." : "Check your inbox to confirm your email."; form.reset(); track(result.duplicate ? "audience_signup_duplicate" : "audience_signup_success");
+    } catch (error) { status.textContent = error.message === "rate_limited" ? "Please try again later." : "We couldn’t save that email. Please try again."; track("audience_signup_error", { error_code: error.message }); button.disabled = false; }
+  });
+})();

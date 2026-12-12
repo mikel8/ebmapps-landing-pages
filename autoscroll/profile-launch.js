@@ -8,3 +8,8 @@ document.querySelectorAll('.heading p').forEach((copy) => {
     copy.textContent = 'Choose Pro when you want higher speeds, saved configurations, and website-specific profiles that restore when you open the popup.';
   }
 });
+
+const audienceScript = document.createElement('script');
+audienceScript.src = '/audience/signup.js';
+audienceScript.dataset.product = 'autoscroll';
+document.head.appendChild(audienceScript);
