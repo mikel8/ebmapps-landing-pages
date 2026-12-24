@@ -168,6 +168,7 @@
   <div class="nav-links">
     <a href="#apps" class="nav-tab active" data-tab="extensions" onclick="setTab('extensions',this);return false;">Extensions</a>
     <a href="#apps" class="nav-tab" data-tab="ios" onclick="setTab('ios',this);return false;">Mobile Apps</a>
+    <a href="#apps" class="nav-tab" data-tab="webapps" onclick="setTab('webapps',this);return false;">Web &amp; Desktop</a>
     <div class="nav-divider"></div>
     <a href="#about">About</a>
     <a href="/data/">Datasets</a>
@@ -186,6 +187,7 @@
   <button class="tab-btn active" onclick="setTab('all',this)">All Apps</button>
   <button class="tab-btn" onclick="setTab('extensions',this)">Chrome Extensions</button>
   <button class="tab-btn ios" onclick="setTab('ios',this)">iOS Apps</button>
+  <button class="tab-btn webapps" onclick="setTab('webapps',this)">Web &amp; Desktop Apps</button>
 </div>
 
 <!-- FEATURED iOS APP (shown in All + iOS tabs) -->
@@ -226,6 +228,32 @@
     </ul>
     <span class="app-cta ios">Explore App</span>
     <div class="app-plans">Free editing · Optional one-time Remove Ads</div>
+  </a>
+</section>
+
+<!-- WEB & DESKTOP APPS LABEL -->
+<div class="section-label" id="label-webapps">Web &amp; Desktop Apps</div>
+<section class="apps" id="web-apps">
+  <a class="app-card" data-cat="webapps" href="/blogtobook/" aria-label="Explore BlogToBook">
+    <div class="app-icon"><img src="/icons/BlogToBook.png" alt="BlogToBook icon"></div>
+    <div class="app-tag ios">Mac · Web workflow</div><div class="app-name">BlogToBook</div>
+    <div class="app-desc">Turn public blog archives into clean EPUB books for calm offline reading.</div>
+    <ul class="app-features"><li>Archive discovery and review</li><li>Chronological EPUB output</li><li>Apple Silicon Mac app</li><li>Free early access</li></ul>
+    <span class="app-cta ios">Explore BlogToBook</span><div class="app-plans">No account required</div>
+  </a>
+  <a class="app-card" data-cat="webapps" href="/imageresizer/" aria-label="Open Image Resizer web app">
+    <div class="app-icon"><img src="/icons/imageresizer.png" alt="Image Resizer icon"></div>
+    <div class="app-tag chrome">Web app</div><div class="app-name">Image Resizer</div>
+    <div class="app-desc">Add text, resize, compress, and convert images privately in your browser.</div>
+    <ul class="app-features"><li>Text &amp; Canvas editor</li><li>Resize and compress locally</li><li>PNG, JPG, and WebP</li><li>Batch and ZIP export</li></ul>
+    <span class="app-cta">Open Web App</span><div class="app-plans">Free · Pro from $1.99/month</div>
+  </a>
+  <a class="app-card" data-cat="webapps" href="/tweetatlas/" aria-label="Open TweetAtlas web app">
+    <div class="app-icon"><img src="/assets/tweetatlas/icon128.png" alt="TweetAtlas icon"></div>
+    <div class="app-tag chrome">Web app</div><div class="app-name">TweetAtlas</div>
+    <div class="app-desc">Navigate years of public X posts one period at a time, with local reading progress.</div>
+    <ul class="app-features"><li>Import X archives, CSV, or JSON</li><li>Search and filter posts</li><li>Track reading progress</li><li>Private local storage</li></ul>
+    <span class="app-cta">Open Web App</span><div class="app-plans">No account · No backend · Free</div>
   </a>
 </section>
 
@@ -445,6 +473,10 @@
       featured.classList.add('hidden');
       labelExt.classList.add('hidden');
       cards.forEach(c => c.classList.toggle('hidden', c.dataset.cat !== 'extensions'));
+    } else if (tab === 'webapps') {
+      featured.classList.add('hidden');
+      labelExt.classList.add('hidden');
+      cards.forEach(c => c.classList.toggle('hidden', c.dataset.cat !== 'webapps'));
     } else if (tab === 'ios') {
       featured.classList.remove('hidden');
       labelExt.classList.add('hidden');
@@ -458,7 +490,7 @@
       e.preventDefault();
       var tab = this.dataset.tab;
       var matchingBtn = Array.from(document.querySelectorAll('.tab-btn'))
-        .find(b => b.textContent.toLowerCase().includes(tab === 'extensions' ? 'chrome' : 'ios'));
+        .find(b => b.textContent.toLowerCase().includes(tab === 'extensions' ? 'chrome' : tab === 'ios' ? 'ios' : 'web'));
       setTab(tab, matchingBtn);
       document.getElementById('apps').scrollIntoView({ behavior: 'smooth' });
     });
