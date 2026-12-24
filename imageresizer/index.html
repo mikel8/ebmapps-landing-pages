@@ -46,6 +46,8 @@
     .back-link:hover { background: #1a3553; border-color: #42617e; color: #fff !important; }
     .back-link svg { width: 15px; height: 15px; }
     .nav-cta:hover { background: #1d4ed8; }
+    .nav-cta-secondary { background: transparent; border: 1px solid #334155; color: #94a3b8; font-weight: 500; }
+    .nav-cta-secondary:hover { background: #1e293b; color: #fff; }
 
     /* HERO */
     .hero { text-align: center; padding: 80px 24px 60px; max-width: 680px; margin: 0 auto; }
@@ -55,6 +57,11 @@
     .hero-sub { font-size: 18px; color: #94a3b8; margin-bottom: 36px; max-width: 500px; margin-left: auto; margin-right: auto; }
     .hero-cta { display: inline-block; background: #2563eb; color: #fff; font-weight: 700; font-size: 17px; padding: 16px 36px; border-radius: 12px; text-decoration: none; transition: background .2s, transform .1s; }
     .hero-cta:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .cta-kicker { display: block; margin-bottom: 3px; color: #bfdbfe; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .extension-option { margin: 24px auto 0; padding-top: 18px; border-top: 1px solid #1e293b; max-width: 420px; color: #94a3b8; font-size: 14px; }
+    .extension-option p { margin: 0 0 8px; }
+    .extension-option a { color: #7dd3fc; font-weight: 600; text-decoration: none; }
+    .extension-option a:hover { color: #bae6fd; text-decoration: underline; }
     .hero-note { margin-top: 14px; font-size: 13px; color: #64748b; }
 
     /* DEMO VIDEO */
@@ -108,16 +115,16 @@
 
 <nav>
   <a class="nav-logo" href="#"><img class="nav-icon" src="../icons/imageresizer.png" alt="">Image Resizer</a>
-  <div><a class="back-link" href="https://apps.ebmapps.cc/#apps" aria-label="Return to all EBM Apps Chrome extensions"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.8 4.2 6 10l5.8 5.8M6.4 10H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All Apps</a><a class="nav-cta" href="https://chromewebstore.google.com/detail/image-resizer-extension/pjfbjgmjonkfdjkgplflnaeojcjeoimn" target="_blank" rel="noopener">Add to Chrome — Free</a></div>
+  <div><a class="back-link" href="https://apps.ebmapps.cc/#apps" aria-label="Return to all EBM Apps Chrome extensions"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.8 4.2 6 10l5.8 5.8M6.4 10H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All Apps</a><a class="nav-cta nav-cta-secondary" href="https://chromewebstore.google.com/detail/image-resizer-extension/pjfbjgmjonkfdjkgplflnaeojcjeoimn" target="_blank" rel="noopener">Chrome extension</a></div>
 </nav>
 
 <section class="hero">
-  <div class="badge">Chrome Extension · Free to try</div>
+  <div class="badge">Free image resizing in your browser</div>
   <h1>Resize a whole batch<br><span>in one pass</span></h1>
-  <p class="hero-sub">Select your images, choose one shared format and quality setting, and see exactly how much space you save — all processed locally in Chrome.</p>
-  <p class="hero-note" style="margin-top:12px;">Text &amp; Canvas is included in Image Resizer 5.7.0 and will be available here after Chrome Web Store approval.</p>
-  <a class="hero-cta" href="https://chromewebstore.google.com/detail/image-resizer-extension/pjfbjgmjonkfdjkgplflnaeojcjeoimn" target="_blank" rel="noopener">Get Image Resizer Free</a>
-  <p class="hero-note">3 images free · Pro batches up to 100 · $1.99/month</p>
+  <p class="hero-sub">Resize, compress, and convert images online—with processing done locally in your browser.</p>
+  <a class="hero-cta" href="https://mikel8.github.io/image-resizer/" target="_blank" rel="noopener"><span class="cta-kicker">Web app</span>Open Image Resizer ↗</a>
+  <p class="hero-note">No upload required · Free to try · Works in your browser</p>
+  <div class="extension-option"><p>Prefer one-click access from any webpage?</p><a href="https://chromewebstore.google.com/detail/image-resizer-extension/pjfbjgmjonkfdjkgplflnaeojcjeoimn" target="_blank" rel="noopener">Add the Chrome extension <span aria-hidden="true">↗</span></a></div>
 </section>
 
 <section class="demo" aria-labelledby="demo-title">
@@ -236,7 +243,7 @@
 <div class="cta-footer">
   <h2>Ready to resize the next batch?</h2>
   <p>Try Image Resizer free, then upgrade when you need larger batches.</p>
-  <a class="hero-cta" href="https://chromewebstore.google.com/detail/image-resizer-extension/pjfbjgmjonkfdjkgplflnaeojcjeoimn" target="_blank" rel="noopener">Get Image Resizer Free</a>
+  <a class="hero-cta" href="https://mikel8.github.io/image-resizer/" target="_blank" rel="noopener">Open Image Resizer ↗</a>
 </div>
 
 <footer>
