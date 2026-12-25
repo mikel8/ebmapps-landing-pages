@@ -1,81 +1,19 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BlogAtlas — Blog Archive Explorer</title>
-<meta name="description" content="Explore years of blog content, import archives directly, search by year, open articles in batches, and save your place.">
-<meta property="og:title" content="BlogAtlas — Blog Archive Explorer">
-<meta property="og:description" content="A better way to navigate years of content.">
-<meta property="og:url" content="https://apps.ebmapps.cc/blogatlas/">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://apps.ebmapps.cc/assets/blogatlas/icon.png">
-<link rel="canonical" href="https://apps.ebmapps.cc/blogatlas/">
-<link rel="stylesheet" href="/assets/site-footer.css">
-<style>body{margin:0;background:#111827;color:#e5e7eb;font:16px/1.6 system-ui,-apple-system,sans-serif}main{max-width:980px;margin:auto;padding:48px 24px}nav{display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-weight:800;color:#fff;font-size:20px;text-decoration:none}.nav-cta,.cta{display:inline-block;background:#fb7185;color:#111827;padding:11px 18px;border-radius:10px;font-weight:800;text-decoration:none}.hero{text-align:center;padding:76px 0 58px}.icon{width:96px;height:96px;border-radius:22px;box-shadow:0 12px 28px #0004}.tag{color:#fb7185;font-size:21px;margin-top:24px}h1{font-size:clamp(40px,7vw,72px);line-height:1.05;color:#fff;margin:14px 0}.lead{max-width:680px;margin:0 auto 28px;color:#9ca3af;font-size:19px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.card{background:#1f2937;border:1px solid #374151;border-radius:14px;padding:22px}.card h2{color:#fff;font-size:18px}.card p{color:#9ca3af}.section{margin-top:54px;text-align:center}.section h2{color:#fff}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;text-align:left}.step{background:#1f2937;border:1px solid #374151;border-radius:14px;padding:20px}.step strong{color:#fff}.note{color:#9ca3af}.store{margin-top:36px}.store small{display:block;color:#9ca3af;margin-top:10px}footer{margin-top:72px;border-top:1px solid #374151;padding-top:20px;color:#9ca3af;font-size:14px}footer a{color:#67e8f9;text-decoration:none}</style>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BlogAtlas — Read public blogs in order</title>
+  <meta name="description" content="BlogAtlas turns public blog archives into a focused, chronological reading queue with local progress tracking.">
+  <style>
+    :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#07131f;color:#f8fafc;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.shell{max-width:1080px;margin:auto;padding:0 24px}nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1e3345}.brand{font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px}.brand img{width:34px;height:34px;border-radius:9px}.nav-link{color:#9fb2c3}.hero{text-align:center;padding:96px 20px 80px}.eyebrow{color:#67e8c2;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:800}.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin:18px auto 22px;max-width:850px}.hero h1 span{color:#67e8c2}.hero p{color:#a9bac8;font-size:20px;max-width:670px;margin:0 auto 32px}.actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.button{padding:14px 24px;border-radius:10px;font-weight:800}.primary{background:#67e8c2;color:#06251f}.secondary{border:1px solid #456174;color:#d7e4ec}.proof{color:#7890a1;font-size:13px;margin-top:18px}.section{padding:72px 0;border-top:1px solid #1e3345}.section h2{text-align:center;font-size:32px;margin:0 0 12px}.section>p{text-align:center;color:#9fb2c3;margin:0 auto 36px;max-width:650px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#102231;border:1px solid #274255;border-radius:16px;padding:24px}.card h3{margin:0 0 8px}.card p{color:#9fb2c3;margin:0;text-align:left;font-size:15px}.cta{text-align:center;padding:72px 0}.cta h2{font-size:36px;margin:0 0 12px}.cta p{color:#9fb2c3;margin-bottom:26px}@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding:70px 20px}.hero p{font-size:18px}nav{height:64px}.nav-link{display:none}}
+  </style>
 </head>
 <body>
-<main>
-<nav>
-<a class="brand" href="/">EBM <span>Apps</span></a>
-<a href="https://apps.ebmapps.cc/blogatlas/privacy.html">Privacy</a>
-</nav>
-<section class="hero">
-<img class="icon" src="/assets/blogatlas/icon.png" alt="BlogAtlas icon">
-<div class="tag">A better way to navigate years of content.</div>
-<h1>Explore your blog archive.</h1>
-<p class="lead">Find articles, open them in batches, and pick up where you left off—without wrestling with a site’s navigation.</p>
-<div class="store">
-<a class="cta" href="https://chromewebstore.google.com/detail/blogatlas/gkoilafmidgbkblhhpdpepnjgkoegaml" target="_blank" rel="noopener">Add BlogAtlas to Chrome — Free</a>
-<small>No account required · Local-first storage</small>
-</div>
-</section>
-<section class="grid">
-<article class="card">
-<h2>Import directly from a URL</h2>
-<p>Discover public blog archives without preparing a CSV or EPUB first.</p>
-</article>
-<article class="card">
-<h2>Search and jump by year</h2>
-<p>Use searchable indexes and year/article navigation to reach the right part of an archive.</p>
-</article>
-<article class="card">
-<h2>Open batches</h2>
-<p>Open the next 5 or 10 articles in background tabs when you are ready to read.</p>
-</article>
-<article class="card">
-<h2>Save your place</h2>
-<p>Track progress, collections, filters, and saved reading positions on this device.</p>
-</article>
-<article class="card">
-<h2>Keep existing archives</h2>
-<p>Import CSV or EPUB files, review titles, dates, and URLs, then save or merge collections.</p>
-</article>
-<article class="card">
-<h2>Local-first and free</h2>
-<p>No account, backend, payment system, analytics, or full article-content storage.</p>
-</article>
-</section>
-<section class="section">
-<h2>How BlogAtlas works</h2>
-<div class="steps">
-<div class="step">
-<strong>1. Discover</strong>
-<p class="note">Paste a public blog or archive URL, or import CSV/EPUB.</p>
-</div>
-<div class="step">
-<strong>2. Review</strong>
-<p class="note">Check titles, publication dates, and URLs before saving.</p>
-</div>
-<div class="step">
-<strong>3. Navigate</strong>
-<p class="note">Search, jump by year, open batches, and resume your position.</p>
-</div>
-</div>
-</section>
-<footer>
-<span>BlogAtlas</span><a href="https://apps.ebmapps.cc/blogatlas/privacy.html">Privacy</a></footer>
-</main>
-<script src="/assets/site-footer.js"></script>
+  <nav class="shell"><a class="brand" href="/"><img src="../icons/BlogAtlas.png" alt="">BlogAtlas</a><a class="nav-link" href="https://chromewebstore.google.com/detail/blogatlas/gkoilafmidgbklhhpdpepnpjkoegaml" target="_blank" rel="noopener">Chrome extension</a></nav>
+  <main>
+    <section class="hero shell"><div class="eyebrow">Private reading workspace</div><h1>Read a whole blog.<br><span>One batch at a time.</span></h1><p>Turn public blog archives into a clean, chronological reading queue. Track your progress locally and pick up exactly where you left off.</p><div class="actions"><a class="button primary" href="https://mikel8.github.io/blogatlas-webapp/">Open BlogAtlas Web App →</a><a class="button secondary" href="https://chromewebstore.google.com/detail/blogatlas/gkoilafmidgbklhhpdpepnpjkoegaml" target="_blank" rel="noopener">Add the Chrome extension</a></div><div class="proof">Free · No account required · Stored locally in your browser</div></section>
+    <section class="section"><div class="shell"><h2>A calmer way to work through archives</h2><p>Import your source, organize the articles, and move through a focused reading queue without losing your place.</p><div class="grid"><article class="card"><h3>Import public archives</h3><p>Use a blog URL, CSV, or EPUB to build a collection from material you already have access to.</p></article><article class="card"><h3>Read in batches</h3><p>Open the next five or ten articles and continue chronologically, one period at a time.</p></article><article class="card"><h3>Keep your progress</h3><p>Search, mark articles read, and resume later. Your library stays in local browser storage.</p></article></div></div></section>
+    <section class="cta shell"><h2>Start with the web app</h2><p>Try BlogAtlas immediately, then install the extension if you prefer an integrated Chrome workflow.</p><a class="button primary" href="https://mikel8.github.io/blogatlas-webapp/">Open BlogAtlas Web App →</a></section>
+  </main>
 </body>
 </html>
