@@ -1,0 +1,24 @@
+(function () {
+  "use strict";
+  function productFromPath() {
+    var path = window.location.pathname;
+    var map = {"/imageresizer/":"image_resizer","/image-resizer/":"image_resizer_ios","/tweetatlas/":"tweetatlas","/blogatlas/":"blogatlas","/blogtobook/":"blogtobook","/autoscroll/":"autoscroll","/lyricshub/":"lyricshub","/autofill-snippets/":"autofill_snippets","/quiettube/":"quiettube","/video-hook/":"video_hook"};
+    for (var key in map) if (path.indexOf(key) === 0) return map[key];
+    return "ebm_apps";
+  }
+  function send(name, params) { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); }
+  document.addEventListener("click", function (event) {
+    var el = event.target.closest && event.target.closest("a,button");
+    if (!el) return;
+    var href = el.href || "";
+    var text = (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 100);
+    var product = el.dataset.product || productFromPath();
+    var section = el.closest("header,nav,section,footer");
+    var params = {product: product, placement: el.dataset.placement || (section ? section.tagName.toLowerCase() : "page"), link_text: text, destination: href.slice(0, 200)};
+    if (href.indexOf("chromewebstore.google.com") >= 0 || href.indexOf("chrome.google.com/webstore") >= 0) send("extension_click", params);
+    else if (href.indexOf("mikel8.github.io") >= 0 || el.dataset.webApp === "true" || /web app/i.test(text)) send("web_app_click", params);
+    else if (href.indexOf("buy.stripe.com") >= 0 || href.indexOf("gumroad.com") >= 0 || /pricing|buy|pro access/i.test(text)) send("pricing_click", params);
+    else if (el.matches("[data-event]")) send(el.dataset.event, params);
+  }, true);
+  document.addEventListener("play", function (event) { if (event.target && event.target.tagName === "VIDEO") send("video_play", {product: productFromPath(), placement: "page"}); }, true);
+})();
