@@ -1,0 +1,33 @@
+name: Check landing-page analytics
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  analytics-coverage:
+    name: Require shared GA on every landing page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check landing pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+
+          while IFS= read -r -d '' page; do
+            if ! grep -Eq 'src="/assets/analytics\.js([^"]*)"' "$page"; then
+              echo "::error file=$page::Missing /assets/analytics.js"
+              missing=1
+            fi
+          done < <(find . -mindepth 2 -type f -name index.html -print0)
+
+          if [ "$missing" -ne 0 ]; then
+            echo "One or more landing pages are missing the shared analytics script."
+            exit 1
+          fi
+
+          echo "All landing pages include the shared analytics script."
