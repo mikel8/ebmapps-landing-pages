@@ -1,8 +1,19 @@
 (function () {
+  var GA_ID = "G-YSJ8698PZ0";
+  if (!window.gtag) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID);
+    var ga = document.createElement("script");
+    ga.async = true;
+    ga.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
+    document.head.appendChild(ga);
+  }
   "use strict";
   function productFromPath() {
     var path = window.location.pathname;
-    var map = {"/imageresizer/":"image_resizer","/image-resizer/":"image_resizer_ios","/tweetatlas/":"tweetatlas","/blogatlas/":"blogatlas","/blogtobook/":"blogtobook","/filmatlas/":"filmatlas","/autoscroll/":"autoscroll","/lyricshub/":"lyricshub","/autofill-snippets/":"autofill_snippets","/quiettube/":"quiettube","/video-hook/":"video_hook"};
+    var map = {"/imageresizer/":"image_resizer","/image-resizer/":"image_resizer_ios","/tweetatlas/":"tweetatlas","/blogatlas/":"blogatlas","/blogtobook/":"blogtobook","/filmatlas/":"filmatlas","/autoscroll/":"autoscroll","/lyricshub/":"lyricshub","/autofill-snippets/":"autofill_snippets","/quiettube/":"quiettube","/launchatlas/":"launchatlas","/video-hook/":"video_hook"};
     for (var key in map) if (path.indexOf(key) === 0) return map[key];
     return "ebm_apps";
   }
