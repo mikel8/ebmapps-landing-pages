@@ -28,7 +28,7 @@ footer{border-top:1px solid #1e293b;padding:24px 0;color:#64748b;font-size:13px;
 <footer><span>© 2026 EBM Apps · LaunchAtlas</span><span>Product Hunt data · <a href="https://www.producthunt.com/" target="_blank" rel="noopener">Visit Product Hunt</a></span></footer>
 </div>
 <script>
-const API="https://hqcklghtagnlihrccyqo.supabase.co/functions/v1/launchatlas-api?first=50";
+const API="https://hqcklghtagnlihrccyqo.supabase.co/functions/v1/launchatlas-api?first=20";
 let launches=[],notes=JSON.parse(localStorage.getItem("launchatlas-notes")||"{}");
 const $=s=>document.querySelector(s);
 function esc(v){return String(v||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
@@ -40,7 +40,7 @@ rows.sort((a,b)=>sort==="votes"?b.votesCount-a.votesCount:sort==="comments"?b.co
 $("#count").textContent=rows.length+" launch"+(rows.length===1?"":"es")+" shown";
 $("#grid").innerHTML=rows.length?rows.map((p,i)=>{const ts=flat(p);return `<article class="card"><div class="rank">#${i+1} · ${new Date(p.createdAt).toLocaleDateString()}</div><h2>${esc(p.name)}</h2><p class="tagline">${esc(p.tagline)}</p><div class="metrics"><span>▲ <b>${p.votesCount||0}</b> votes</span><span>◌ <b>${p.commentsCount||0}</b> comments</span></div><div class="topics">${ts.map(t=>`<span class="topic">${esc(t)}</span>`).join("")}</div><div class="cardfoot"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open launch ↗</a><button data-id="${esc(p.id)}">${notes[p.id]?"Saved ✓":"Save note"}</button></div></article>`}).join(""):'<div class="empty">No launches match these filters.</div>';
 document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{const id=b.dataset.id;notes[id]=notes[id]?"":prompt("Short note for this launch:")||"";if(!notes[id])delete notes[id];localStorage.setItem("launchatlas-notes",JSON.stringify(notes));render()})}
-async function load(){ $("#grid").innerHTML='<div class="empty">Loading Product Hunt launches…</div>';try{const r=await fetch(API);const j=await r.json();if(j.errors)throw Error(j.errors[0].message);launches=(j.data.posts.edges||[]).map(x=>x.node);const all=[...new Set(launches.flatMap(flat))].sort();$("#topic").innerHTML='<option value="">All topics</option>'+all.map(t=>`<option>${esc(t)}</option>`).join("");$("#updated").textContent="Updated just now";render()}catch(e){$("#grid").innerHTML='<div class="error">Could not load launches: '+esc(e.message)+'</div>';$("#updated").textContent="Connection error"}}
+async function load(){ $("#grid").innerHTML='<div class="empty">Loading Product Hunt launches…</div>';try{let allNodes=[],after=null;for(let page=0;page<5;page++){const r=await fetch(API+(after?"&after="+encodeURIComponent(after):""));const j=await r.json();if(j.errors)throw Error(j.errors[0].message);const posts=j.data.posts;allNodes.push(...(posts.edges||[]).map(x=>x.node));if(!posts.pageInfo?.hasNextPage)break;after=posts.pageInfo.endCursor}launches=allNodes;const all=[...new Set(launches.flatMap(flat))].sort();$("#topic").innerHTML='<option value="">All topics</option>'+all.map(t=>`<option>${esc(t)}</option>`).join("");$("#updated").textContent="Updated just now";render()}catch(e){$("#grid").innerHTML='<div class="error">Could not load launches: '+esc(e.message)+'</div>';$("#updated").textContent="Connection error"}}
 ["search","topic","radar","sort"].forEach(id=>$("#"+id).oninput=render);$("#refresh").onclick=load;load();
 </script>
 </body></html>
