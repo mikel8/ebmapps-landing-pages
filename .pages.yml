@@ -56,3 +56,10 @@ content:
     format: yaml-frontmatter
     filename: "{slug}.md"
     fields: *blog_fields
+  - name: chinaready_blog_posts
+    label: China Ready Blog Posts
+    type: collection
+    path: content/chinaready
+    format: yaml-frontmatter
+    filename: "{slug}.md"
+    fields: *blog_fields
