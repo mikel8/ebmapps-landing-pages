@@ -12,6 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check out China Ready source
+        uses: actions/checkout@v4
+        with:
+          repository: mikel8/china-ready
+          ref: main
+          path: .china-ready
+          sparse-checkout: index.html
+
       - name: Check landing pages
         shell: bash
         run: |
@@ -20,6 +28,16 @@ jobs:
 
           if ! grep -Eq 'G-YSJ8698PZ0' assets/analytics.js; then
             echo "::error file=assets/analytics.js::Shared analytics is missing the required GA measurement ID"
+            missing=1
+          fi
+
+          if ! grep -Eq '<script src="/assets/analytics\\.js([^"/]*)"' .china-ready/index.html; then
+            echo "::error file=.china-ready/index.html::China Ready is missing /assets/analytics.js"
+            missing=1
+          fi
+
+          if ! grep -Eq '"/chinaready/":"chinaready"' assets/analytics.js; then
+            echo "::error file=assets/analytics.js::China Ready product mapping is missing"
             missing=1
           fi
 
