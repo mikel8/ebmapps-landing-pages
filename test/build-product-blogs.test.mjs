@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'product-blogs-'));fs.mkdirSync(path.join(temp,'content/chatindex'),{recursive:true});fs.mkdirSync(path.join(temp,'content/tweetatlas'),{recursive:true});fs.writeFileSync(path.join(temp,'sitemap.xml'),'<urlset></urlset>');fs.copyFileSync('scripts/build-product-blogs.mjs',path.join(temp,'build-product-blogs.mjs'));
+const post=(slug,title,date,status='published')=>`---\ntitle: ${title}\nslug: ${slug}\ndescription: Description\npublication_date: ${date}\nauthor: Author\nstatus: ${status}\n---\nBody\n`;
+fs.writeFileSync(path.join(temp,'content/chatindex/old.md'),post('old','Old Chat Article','2026-01-01'));fs.writeFileSync(path.join(temp,'content/chatindex/new.md'),post('new','New Chat Article','2026-12-31'));fs.writeFileSync(path.join(temp,'content/chatindex/draft.md'),post('draft','Draft Chat Article','2027-01-01','draft'));fs.writeFileSync(path.join(temp,'content/tweetatlas/tweet.md'),post('tweet','Tweet Article','2026-12-30'));
+execFileSync(process.execPath,['build-product-blogs.mjs'],{cwd:temp});const chat=fs.readFileSync(path.join(temp,'chatindex/blog/index.html'),'utf8'),tweet=fs.readFileSync(path.join(temp,'tweetatlas/blog/index.html'),'utf8');
+assert.match(chat,/New Chat Article/);assert.match(chat,/Old Chat Article/);assert.doesNotMatch(chat,/Draft Chat Article/);assert.ok(chat.indexOf('New Chat Article')<chat.indexOf('Old Chat Article'));assert.match(chat,/href="\/chatindex\/blog\/new\/"/);assert.match(tweet,/Tweet Article/);assert.match(tweet,/href="\/tweetatlas\/blog\/tweet\/"/);assert.ok(fs.existsSync(path.join(temp,'chatindex/blog/new/index.html')));assert.ok(fs.existsSync(path.join(temp,'tweetatlas/blog/tweet/index.html')));console.log('product blog tests passed');
