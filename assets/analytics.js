@@ -13,6 +13,7 @@
   "use strict";
   function productFromPath() {
     var path = window.location.pathname;
+    if (/^(www\.)?chinaready\.cc$/i.test(window.location.hostname)) return "chinaready";
     var map = {"/imageresizer/":"image_resizer","/image-resizer/":"image_resizer_ios","/tweetatlas/":"tweetatlas","/blogatlas/":"blogatlas","/chatindex/":"chatindex","/chinaready/":"chinaready","/blogtobook/":"blogtobook","/filmatlas/":"filmatlas","/autoscroll/":"autoscroll","/lyricshub/":"lyricshub","/autofill-snippets/":"autofill_snippets","/quiettube/":"quiettube","/launchatlas/":"launchatlas","/video-hook/":"video_hook"};
     for (var key in map) if (path.indexOf(key) === 0) return map[key];
     return "ebm_apps";
