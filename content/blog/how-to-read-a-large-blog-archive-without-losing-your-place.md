@@ -4,7 +4,7 @@ slug: how-to-read-a-large-blog-archive
 description: >-
   A practical way to turn a large blog archive into a chronological, resumable
   reading experience.
-publication_date: 2026-12-31
+publication_date: 2026-12-30
 updated_date: 2026-12-31
 author: "Michael "
 status: published
