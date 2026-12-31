@@ -31,7 +31,7 @@ jobs:
             missing=1
           fi
 
-          if ! grep -Fq 'src="/assets/analytics.js"' .china-ready/index.html; then
+          if ! grep -Eq 'src="(https://apps.ebmapps.cc)?/assets/analytics\.js"' .china-ready/index.html; then
             echo "::error file=.china-ready/index.html::China Ready is missing /assets/analytics.js"
             missing=1
           fi
