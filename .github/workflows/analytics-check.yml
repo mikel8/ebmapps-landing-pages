@@ -18,12 +18,21 @@ jobs:
           set -euo pipefail
           missing=0
 
-          while IFS= read -r -d '' page; do
+          if ! grep -Eq 'G-YSJ8698PZ0' assets/analytics.js; then
+            echo "::error file=assets/analytics.js::Shared analytics is missing the required GA measurement ID"
+            missing=1
+          fi
+
+          while IFS= read -r page; do
+            page=".${page}index.html"
+            if [ ! -f "$page" ]; then
+              continue
+            fi
             if ! grep -Eq 'src="/assets/analytics\.js([^"]*)"' "$page"; then
               echo "::error file=$page::Missing /assets/analytics.js"
               missing=1
             fi
-          done < <(find . -mindepth 2 -type f -name index.html -print0)
+          done < <(grep -oE 'href="/[^"]+/"' index.html | sed -E 's/^href="//; s/"$//')
 
           if [ "$missing" -ne 0 ]; then
             echo "One or more landing pages are missing the shared analytics script."
