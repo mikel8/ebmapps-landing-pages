@@ -34,22 +34,24 @@ jobs:
           npm run research:check
           npm run build
 
-      - name: Publish China Ready under /chinaready/
-        run: |
-          mkdir -p chinaready
-          cp -R .china-ready/dist/. chinaready/
-          touch chinaready/.nojekyll
-          test -f chinaready/index.html
-          rm -rf .china-ready
-
       - run: node scripts/build-blog.mjs
       - run: node scripts/build-product-blogs.mjs
+      - name: Preserve China Ready blog output for its dedicated domain
+        run: |
+          mkdir -p _chinaready-blog
+          cp -R chinaready/blog/. _chinaready-blog/
+      - name: Publish legacy China Ready redirects
+        run: node scripts/build-chinaready-redirects.mjs
+      - name: Keep China Ready app only in its dedicated Pages site
+        run: |
+          test -f .china-ready/dist/index.html
+          test -d .china-ready/dist/assets
+          rm -rf .china-ready _chinaready-blog
       - name: Stage Pages artifact
         run: |
           mkdir -p _pages
           rsync -a --exclude='_pages' --exclude='.git' --exclude='.china-ready' ./ _pages/
           test -f _pages/chinaready/index.html
-          test -d _pages/chinaready/assets
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
