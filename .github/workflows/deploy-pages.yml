@@ -15,8 +15,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check out China Ready
+        uses: actions/checkout@v4
+        with:
+          repository: mikel8/china-ready
+          ref: main
+          path: .china-ready
+
       - uses: actions/setup-node@v4
         with: {node-version: 20}
+
+      - name: Validate and build China Ready
+        working-directory: .china-ready
+        run: |
+          npm ci
+          npm test
+          npm run research:check
+          npm run build
+
+      - name: Publish China Ready under /chinaready/
+        run: |
+          mkdir -p chinaready
+          cp -R .china-ready/dist/. chinaready/
+          rm -rf .china-ready
+
       - run: node scripts/build-blog.mjs
       - run: node scripts/build-product-blogs.mjs
       - uses: actions/configure-pages@v5
