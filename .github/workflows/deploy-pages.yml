@@ -38,6 +38,8 @@ jobs:
         run: |
           mkdir -p chinaready
           cp -R .china-ready/dist/. chinaready/
+          touch chinaready/.nojekyll
+          test -f chinaready/index.html
           rm -rf .china-ready
 
       - run: node scripts/build-blog.mjs
