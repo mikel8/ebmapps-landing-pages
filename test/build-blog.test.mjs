@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+const repo=path.resolve('.'),temp=fs.mkdtempSync(path.join(os.tmpdir(),'blogatlas-blog-'));
+fs.mkdirSync(path.join(temp,'content/blog'),{recursive:true});fs.writeFileSync(path.join(temp,'sitemap.xml'),'<urlset></urlset>');fs.copyFileSync('scripts/build-blog.mjs',path.join(temp,'build-blog.mjs'));
+const post=(slug,title,date,status='published')=>`---\ntitle: ${title}\nslug: ${slug}\ndescription: Description for ${title}\npublication_date: ${date}\nauthor: Author\nstatus: ${status}\n---\nBody for ${title}.\n`;
+fs.writeFileSync(path.join(temp,'content/blog/older.md'),post('older','Older Article','2026-01-01'));fs.writeFileSync(path.join(temp,'content/blog/newer.md'),post('newer','Newer Article','2026-12-31'));fs.writeFileSync(path.join(temp,'content/blog/draft.md'),post('draft','Draft Article','2027-01-01','draft'));
+execFileSync(process.execPath,['build-blog.mjs'],{cwd:temp});const index=fs.readFileSync(path.join(temp,'blogatlas/blog/index.html'),'utf8');
+assert.match(index,/Newer Article/);assert.match(index,/Older Article/);assert.doesNotMatch(index,/Draft Article/);assert.ok(index.indexOf('Newer Article')<index.indexOf('Older Article'));assert.match(index,/href="\/blogatlas\/blog\/newer\/"/);assert.match(index,/href="\/blogatlas\/blog\/older\/"/);assert.ok(fs.existsSync(path.join(temp,'blogatlas/blog/newer/index.html')));
+execFileSync(process.execPath,['scripts/build-blog.mjs'],{cwd:repo});const real=fs.readFileSync('blogatlas/blog/index.html','utf8');assert.match(real,/What Is BlogAtlas\?/);assert.match(real,/How to Read a Large Blog Archive Without Losing Your Place/);assert.match(real,/href="\/blogatlas\/blog\/how-to-read-a-large-blog-archive\/"/);console.log('build-blog tests passed');
