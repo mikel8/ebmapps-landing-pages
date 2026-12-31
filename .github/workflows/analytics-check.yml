@@ -32,7 +32,7 @@ jobs:
               echo "::error file=$page::Missing /assets/analytics.js"
               missing=1
             fi
-          done < <(grep -oE 'href="/[^"]+/"' index.html | sed -E 's/^href="//; s/"$//')
+          done < <(grep -oE '(href|data-landing-page)="/[^"]+/"' index.html | sed -E 's/^[^=]+="//; s/"$//' | sort -u)
 
           if [ "$missing" -ne 0 ]; then
             echo "One or more landing pages are missing the shared analytics script."
