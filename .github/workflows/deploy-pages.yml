@@ -44,8 +44,15 @@ jobs:
 
       - run: node scripts/build-blog.mjs
       - run: node scripts/build-product-blogs.mjs
+      - name: Stage Pages artifact
+        run: |
+          mkdir -p _pages
+          rsync -a --exclude='_pages' --exclude='.git' --exclude='.china-ready' ./ _pages/
+          test -f _pages/chinaready/index.html
+          test -d _pages/chinaready/assets
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
-        with: {path: .}
+        with: {path: _pages}
       - id: deployment
         uses: actions/deploy-pages@v4
