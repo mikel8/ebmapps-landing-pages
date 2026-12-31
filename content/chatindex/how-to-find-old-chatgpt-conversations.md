@@ -1,5 +1,5 @@
 ---
-title: "How to Find Old ChatGPT Conversations"
+title: "How to Find and Organize Old ChatGPT Conversations"
 slug: "how-to-find-old-chatgpt-conversations"
 description: "A practical way to search, sort, and return to older ChatGPT conversations with ChatIndex."
 publication_date: "2026-12-31"
@@ -7,7 +7,7 @@ updated_date: "2026-12-31"
 author: "EBM Apps"
 featured_image: ""
 image_alt: ""
-og_title: "How to Find Old ChatGPT Conversations"
+og_title: "How to Find and Organize Old ChatGPT Conversations"
 og_description: "A practical way to search, sort, and return to older ChatGPT conversations with ChatIndex."
 status: "published"
 ---
