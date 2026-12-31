@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const source=fs.readFileSync('audience/signup.js','utf8');
+assert.match(source,/ebmapps_newsletter_popup_dismissed/);
+assert.match(source,/window\.sessionStorage\.getItem\(dismissalKey\)/);
+assert.match(source,/window\.sessionStorage\.setItem\(dismissalKey, "1"\)/);
+assert.match(source,/if \(sessionDismissed\(\)\) return;/);
+assert.match(source,/dismissForSession\(\); bar\.remove\(\)/);
+assert.match(source,/form\.reset\(\); dismissForSession\(\); track/);
+assert.doesNotMatch(source,/localStorage/);
+console.log('newsletter session behavior tests passed');
