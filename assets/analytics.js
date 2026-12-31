@@ -13,7 +13,7 @@
   "use strict";
   function productFromPath() {
     var path = window.location.pathname;
-    var map = {"/imageresizer/":"image_resizer","/image-resizer/":"image_resizer_ios","/tweetatlas/":"tweetatlas","/blogatlas/":"blogatlas","/blogtobook/":"blogtobook","/filmatlas/":"filmatlas","/autoscroll/":"autoscroll","/lyricshub/":"lyricshub","/autofill-snippets/":"autofill_snippets","/quiettube/":"quiettube","/launchatlas/":"launchatlas","/video-hook/":"video_hook"};
+    var map = {"/imageresizer/":"image_resizer","/image-resizer/":"image_resizer_ios","/tweetatlas/":"tweetatlas","/blogatlas/":"blogatlas","/chatindex/":"chatindex","/blogtobook/":"blogtobook","/filmatlas/":"filmatlas","/autoscroll/":"autoscroll","/lyricshub/":"lyricshub","/autofill-snippets/":"autofill_snippets","/quiettube/":"quiettube","/launchatlas/":"launchatlas","/video-hook/":"video_hook"};
     for (var key in map) if (path.indexOf(key) === 0) return map[key];
     return "ebm_apps";
   }
