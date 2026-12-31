@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const root=process.cwd();
-const products={chatindex:{name:'ChatIndex',intro:'Practical notes for organizing your ChatGPT conversations.'},tweetatlas:{name:'TweetAtlas',intro:'Practical notes for reading and organizing public X archives.'}};
+const products={chatindex:{name:'ChatIndex',intro:'Practical notes for organizing your ChatGPT conversations.'},tweetatlas:{name:'TweetAtlas',intro:'Practical notes for reading and organizing public X archives.'},chinaready:{name:'China Ready',intro:'Practical notes for evaluating whether a product is prepared for Chinese users and market requirements.'}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function read(file){const raw=fs.readFileSync(file,'utf8'),m=raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);if(!m)throw Error(`Missing front matter: ${file}`);const d={},lines=m[1].split('\n');for(let n=0;n<lines.length;n++){const line=lines[n],i=line.indexOf(':');if(i<0)continue;const key=line.slice(0,i).trim();let v=line.slice(i+1).trim();if(v==='>-'||v==='>'){const a=[];while(n+1<lines.length&&/^\s+/.test(lines[n+1])&&lines[n+1].trim())a.push(lines[++n].trim());v=a.join(' ')}if(/^['"]/.test(v))v=v.slice(1,-1);d[key]=v}d.body=m[2].trim();return d}
 const inline=s=>esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)]+|\/[^)]+)\)/g,'<a href="$2">$1</a>');
