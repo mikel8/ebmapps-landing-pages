@@ -1,35 +1,50 @@
 ---
-title: "What Is China Ready?"
+title: "What Is China Ready? Planning Your First Month Working Remotely in China"
 slug: "what-is-china-ready"
-description: "A practical introduction to China Ready and how it helps people evaluate whether an app or website is prepared for Chinese users and market requirements."
+description: "China Ready helps curious remote workers plan a first month in China by making the practical questions around entry, connectivity, payments, housing, transport, and adaptation easier to work through."
 publication_date: "2026-12-31"
 updated_date: "2026-12-31"
-author: "EBM Apps"
+author: "Michael Lu"
 featured_image: ""
 image_alt: ""
 canonical_url: "https://chinaready.cc/blog/what-is-china-ready/"
-og_title: "What Is China Ready?"
-og_description: "A practical introduction to China Ready and how it helps people evaluate whether an app or website is prepared for Chinese users and market requirements."
+og_title: "What Is China Ready? Planning Your First Month in China"
+og_description: "A practical starting point for remote workers who want to experience China for a month and need to understand the friction before they go."
 status: "published"
 ---
 
-China Ready is a practical readiness aid for teams asking whether an app or website is prepared to serve Chinese users or approach China-related market work responsibly. It is designed to make unfamiliar questions visible before a launch, rather than promise that a product is automatically ready.
+I spent three years in China after nearly thirty years in the United States. Before I went, I had many of the same questions a Western remote worker might have now: How would I pay for everyday things? Could I stay connected? How would I find a place to live and get around? Would I be able to keep working?
 
-A China readiness review can prompt a team to examine several connected areas:
+Those questions are part of why I’m building China Ready.
 
-- Product and user experience: can the intended users understand, navigate, and use the product in the way it is designed?
-- Language and localization: which content, terminology, formats, support flows, and user-facing details need more than a direct translation?
-- Payments and operations: are the intended payment methods, account flows, customer-support paths, and operational dependencies understood for the target use case?
-- Compliance and policy: what legal, privacy, content, data, or sector-specific questions require qualified advice and local verification?
-- Infrastructure and technical delivery: are hosting, performance, reliability, security, integrations, and access assumptions appropriate for the users and locations being considered?
-- Distribution and market entry: can the product be found, installed, sold, supported, and maintained through the channels relevant to its intended audience?
+China Ready is for people who are curious about spending a month in China while continuing to work remotely. It is not a general travel guide or a directory of nomad destinations. Its job is to make the first step feel understandable: show what to prepare, what depends on your circumstances, and what still needs direct confirmation.
 
-These questions are related, but they are not interchangeable. A translated interface does not establish regulatory compliance. A working payment test does not prove broad merchant acceptance or market fit. A technically reachable service does not by itself answer policy, infrastructure, or distribution questions.
+## Start with the questions that can change your plan
 
-Preparation should happen before launch because gaps become more expensive when they are discovered in production. An early assessment can create a shared list of assumptions, identify questions that need authoritative research, and help a team decide what to validate next. It can also show when the right answer is to pause, narrow the target, or consult a qualified professional.
+Before booking, check entry requirements for your passport, route, dates, and intended activities using current official sources. Rules can depend on those details. China Ready does not determine whether a particular person’s remote-work arrangement is authorized; that question needs to be checked for the traveler’s situation.
 
-China Ready is intended for product teams, founders, operators, and curious builders who want a structured starting point for this work. It is especially useful when a team is still evaluating a market or preparing an initial product review, rather than looking for a one-click approval.
+Then write down what your work week requires. Consider your employer’s policies, meeting hours, access to the tools your job depends on, and how much flexibility you have if a connection or service behaves differently than expected. Do not assume that a service will be reachable or that a particular connectivity workaround is lawful or reliable.
 
-Today, China Ready provides an evidence-oriented assessment and practical research modules that help organize readiness questions. It does not provide legal, regulatory, tax, immigration, translation, payment, infrastructure, or market-entry guarantees. It does not replace professional legal or commercial advice, local due diligence, or testing with the users and providers relevant to a specific launch.
+## Make a primary plan and a fallback
 
-The goal is simple: help a team move from vague confidence or vague concern to a clearer list of decisions, evidence, and next steps.
+A first-month plan becomes less intimidating when the practical dependencies are visible:
+
+- **Payments:** Prepare a mobile-payment option, but have a backup. Card linking can depend on your issuer and account checks, and merchant acceptance varies.
+- **Connectivity:** Check whether your phone is unlocked and compatible. Compare travel eSIM or roaming options, and identify a local-SIM fallback. Provider, device, route, and network conditions matter.
+- **Housing:** Confirm that a property accepts foreign guests and can handle required registration. Ask about Wi-Fi, a usable work setup, arrival time, and the terms for a one-month stay.
+- **Transport:** Understand the first airport-to-stay journey before arrival. Keep the address and essential travel details available offline as a practical backup.
+- **Budget:** Set a monthly ceiling and a contingency amount based on current prices you verify yourself. China Ready does not publish a universal “nomad cost” because costs depend on the city, dates, and choices.
+
+These are planning prompts, not guarantees that a provider, property, payment method, route, or service will work in every case.
+
+## Give yourself time to adapt
+
+A month does not need to be a test of how much you can fit into an itinerary. The first days can be for getting settled: confirming your connection, testing how you’ll handle payments, learning your commute, and finding a work rhythm. Once the basics feel more familiar, you can explore at a pace that still protects your work and energy.
+
+That is the experience I want China Ready to support. China does not need to become a Westernized version of somewhere else. The visitor learns how daily life works, adapts where needed, and gets the chance to experience a place that feels genuinely different.
+
+The site currently brings together evidence-backed preparation modules for entry and visas, payments, connectivity, transport, and housing, plus a first-month readiness assessment. Each section distinguishes documented information from provider-dependent details and unresolved questions, so uncertainty stays visible instead of being presented as certainty.
+
+China Ready is an informational planning resource. It does not replace current official guidance or qualified legal, immigration, medical, or financial advice. The aim is simpler: help you see what to check, build a workable starting plan, and decide whether you’re ready to take the first month-long plunge.
+
+[Explore China Ready and take the First Month Assessment](https://chinaready.cc/).
