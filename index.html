@@ -177,7 +177,7 @@
   <a class="nav-logo" href="#">EBM<span>Apps</span></a>
   <div class="nav-links">
     <a href="#apps" class="nav-tab active" data-tab="extensions" onclick="setTab('extensions',this);return false;">Extensions</a>
-    <a href="#apps" class="nav-tab" data-tab="ios" onclick="setTab('ios',this);return false;">Mobile Apps</a>
+    <a href="#mobile-apps" class="nav-tab" data-tab="ios" onclick="setTab('ios',this);return false;">Mobile Apps</a>
     <a href="#apps" class="nav-tab" data-tab="webapps" onclick="setTab('webapps',this);return false;">Web &amp; Desktop</a>
     <div class="nav-divider"></div>
     <a href="#about">About</a>
@@ -242,6 +242,7 @@
 </section>
 
 <!-- FEATURED iOS APP (shown in All + iOS tabs) -->
+<div id="mobile-apps">
 <div class="featured-banner" id="featured-lyricshub">
   <a class="featured-card" href="/lyricshub/" aria-label="Learn more about LyricsHub">
     <div class="featured-badge">New iOS App</div>
@@ -281,6 +282,7 @@
     <div class="app-plans">Free editing · Optional one-time Remove Ads</div>
   </a>
 </section>
+</div>
 
 <!-- WEB & DESKTOP APPS LABEL -->
 <div class="section-label" id="label-webapps">Web &amp; Desktop Apps</div>
@@ -570,7 +572,7 @@
       var matchingBtn = Array.from(document.querySelectorAll('.tab-btn'))
         .find(b => b.textContent.toLowerCase().includes(tab === 'extensions' ? 'chrome' : tab === 'ios' ? 'ios' : 'web'));
       setTab(tab, matchingBtn);
-      document.getElementById('apps').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById(tab === 'ios' ? 'mobile-apps' : 'apps').scrollIntoView({ behavior: 'smooth' });
     });
   });
 </script>
